@@ -347,8 +347,35 @@ function releaseDisplay() {
   frameCanvas.width = 0;
   current?.getTracks().forEach((t) => t.stop());
 }
+// GPT-Live's voice arrives in small pieces of 16-bit sound. Play them in order.
+let speaking = [],
+  speakAt = 0;
+function play(data) {
+  if (!data) {
+    for (const source of speaking) source.stop();
+    speaking = [];
+    speakAt = 0;
+    return;
+  }
+  if (!context || !voice) return;
+  const bytes = Uint8Array.from(atob(data), (c) => c.charCodeAt(0));
+  const samples = new Int16Array(bytes.buffer, 0, bytes.length >> 1);
+  if (!samples.length) return;
+  const sound = context.createBuffer(1, samples.length, 24000);
+  sound.getChannelData(0).set(Float32Array.from(samples, (s) => s / 32768));
+  const source = context.createBufferSource();
+  source.buffer = sound;
+  source.connect(context.destination);
+  source.onended = () => (speaking = speaking.filter((s) => s !== source));
+  speaking.push(source);
+  speakAt = Math.max(context.currentTime, speakAt);
+  source.start(speakAt);
+  speakAt += sound.duration;
+}
 function reset() {
   version++;
+  speaking = [];
+  speakAt = 0;
   releaseDisplay();
   clearTimeout(audioTimer);
   context?.close();
@@ -868,6 +895,9 @@ sky.on("ui", async (name, data) => {
       break;
     case "reset":
       reset();
+      break;
+    case "play":
+      play(data);
       break;
     case "release":
       // A previous task can finish while the microphone is opening.

@@ -67,6 +67,9 @@ function refused(status) {
 
 class Live {
   constructor(key, callbacks, Socket = ProxiedSocket) {
+    // GPT-Live uses the same key and microphone, but another protocol.
+    if (callbacks.model?.startsWith("gpt-live"))
+      return new (require("./gpt-live"))(key, callbacks, Socket);
     Object.assign(this, callbacks);
     this.generation = 0;
     this.queue = [];

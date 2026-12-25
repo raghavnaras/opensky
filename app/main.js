@@ -3185,6 +3185,9 @@ function connect() {
         }
       : {}),
     speed: config.speed,
+    backendModel: modelSettings(config, providerEnv).openai,
+    play: (audio) => ui("play", audio),
+    hush: () => ui("play", null),
     selected: (model) => {
       chosen = model;
       refreshSettings();

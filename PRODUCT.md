@@ -118,6 +118,8 @@ flowchart TD
 
 **An example.** You say “Scroll down”. That’s a built-in command, so the page moves and nothing leaves your computer. Then you say “Tell Sam we’re over budget”. That isn’t built in, so your words and a picture of the screen go to your AI. It answers with steps: click the message box, type the words, press Return. Opensky checks the steps, clicks and types. Return would send the message, so it stops and shows you the exact words. You say “Allow”. It checks that you’re still in the same window, presses Return once, and looks at the screen again to see whether it worked.
 
+**GPT-Live talks back.** It holds the spoken conversation and hands each task to the OpenAI model that runs typed requests (GPT-6.1 Terra unless another is chosen), which gets a picture of the screen only then. GPT-Live itself gets your voice, not your screen. The checks, the questions and Stop are the same. You can keep talking while a task runs: a new task replaces it, and saying “stop”, choosing Stop or pressing Escape ends it.
+
 **A live conversation is different.** With Gemini Live or OpenAI Realtime, the AI hears you directly. Gemini Live also gets your screen about once a second while it listens. Google is asked to look at those pictures closely, because small buttons and text would be too blurry otherwise. The checks, the questions and Stop are the same. If Google supplies matching written text, the finished reply can restore missing spaces between transcription fragments. This never changes a command.
 
 ### The 14 actions

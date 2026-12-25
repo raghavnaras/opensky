@@ -22,6 +22,13 @@ const services = [
       },
       {
         connection: "api",
+        id: "gpt-live-1.2",
+        name: "GPT-Live 1.2",
+        detail: "Hears you directly, so your voice goes to OpenAI.",
+        live: true,
+      },
+      {
+        connection: "api",
         id: "gpt-realtime-2.1",
         name: "GPT Realtime 2.1",
         detail: "Hears you directly, so your voice goes to OpenAI.",
